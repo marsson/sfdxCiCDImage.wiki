@@ -7,3 +7,11 @@
 * Enable digital Signatures (we will set up later)
 * Save
 ![image](https://user-images.githubusercontent.com/827323/220837719-cf25d760-bca2-43e2-81f5-193307d040e4.png)
+
+## 2. Create a Digital Certificate Signature to use with the SSO process.
+The Certificate can be self-signed or C.A Signed depending on the security requirements of your company. We will show the process`` of a Self-Signed Certificate
+* From your prompt generate the intermediate file:
+`openssl genpkey -des3 -algorithm RSA -pass pass:SomePassword -out server.pass.key -pkeyopt rsa_keygen_bits:2048` (make sure to change the password to something you will remember)
+* Generate the .key file
+`openssl rsa -passin pass:SomePassword -in server.pass.key -out server.key`
+* Generate the signing request
